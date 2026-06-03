@@ -78,8 +78,7 @@ def main():
         try:
             frame = clean_data(fetch_data(name, coords))
         except Exception as e:
-            print(f"Failed to fetch data for {name}: {e}")
-            sys.exit(f"Failed to fetch data for: {name}")
+            sys.exit(f"Failed to fetch data for {name}: {e}")
         frames.append(frame)
 
     result = pd.concat(frames, ignore_index=True)

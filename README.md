@@ -34,7 +34,7 @@ Add lightweight tests (e.g. mock the API response and assert the cleaning logic)
 
 **4. Displaying results.** A small table for the per-city aggregates. For the hourly series, I'd use a line graph (temperature over time, one line per city), since the story is the daily cycle and trends. A map would be overkill for just three cities.
 
-**5. If one city's API call fails.** It depends on the requirements. For this job I chose fail-fast: retries already cover transient blips, the run is cheap to repeat, and an incomplete CSV is useless for full insights. If the dataset were large and slow to fetch, or partial results were acceptable, I'd instead collect failures into a list, write whatever succeeded to the CSV, and note which cities were skipped when reporting the insights.
+**5. If one city's API call fails.** It depends on the requirements. For this job I chose fail-fast: retries already cover transient blips, the run is cheap to repeat, and an incomplete CSV is useless for full insights. If the dataset is large and slow to fetch, or partial results are acceptable, I'd instead collect failures into a list, write whatever succeeded to the CSV, and note which cities were skipped when reporting the insights.
 
 **6. Running it daily.** Schedule it with cron (or Airflow / a cloud scheduler if already available in the company). I'd add: write dated output files (or an append with a run-date column) instead of overwriting, so history is preserved; plus logging and alerting on failure.
 
